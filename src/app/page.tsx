@@ -1,63 +1,42 @@
-import Image from "next/image";
+import Link from 'next/link';
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen flex flex-col">
+      <nav className="border-b border-[#2a2d3a] px-6 py-4 flex items-center justify-between">
+        <span className="font-black text-xl text-white">TinySponsor</span>
+        <div className="flex gap-3">
+          <Link href="/auth/login" className="btn-secondary">Log in</Link>
+          <Link href="/auth/signup" className="btn-primary">Get started</Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </nav>
+
+      <main className="flex-1 max-w-4xl mx-auto px-6 py-20 text-center">
+        <div className="inline-block bg-indigo-600/10 border border-indigo-600/20 text-indigo-400 text-xs px-3 py-1 rounded-full mb-6">
+          Self-serve ads for indie sites
+        </div>
+        <h1 className="text-5xl font-black text-white leading-tight mb-6">
+          Monetize your site with<br />direct sponsorships
+        </h1>
+        <p className="text-slate-400 text-lg mb-10 max-w-xl mx-auto">
+          Add ad slots to your site. Sponsors book directly, pay via Stripe, and ads go live automatically after your approval.
+        </p>
+        <div className="flex gap-4 justify-center flex-wrap">
+          <Link href="/auth/signup" className="btn-primary text-base px-6 py-3">Start as Publisher</Link>
+          <Link href="/auth/signup?role=sponsor" className="btn-secondary text-base px-6 py-3">I&apos;m a Sponsor</Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-20 text-left">
+          {[
+            { title: 'Create ad slots', desc: 'Register your site, define slot sizes, set your price per day and booking window.' },
+            { title: 'Sponsors book & pay', desc: 'They pick dates, upload their image + link, and pay via Stripe. No back-and-forth.' },
+            { title: 'You approve, it goes live', desc: 'Review the ad, approve in one click. Reject = automatic refund. Auto-approves after 48h.' },
+          ].map(({ title, desc }) => (
+            <div key={title} className="card">
+              <h3 className="font-bold text-white mb-2">{title}</h3>
+              <p className="text-sm text-slate-400">{desc}</p>
+            </div>
+          ))}
         </div>
       </main>
     </div>
